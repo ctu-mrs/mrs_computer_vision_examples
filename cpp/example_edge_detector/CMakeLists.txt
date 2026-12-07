@@ -56,8 +56,16 @@ target_link_libraries(ExampleEdgeDetector_EdgeDetector
   ${OpenCV_LIBS}
 )
 
-ament_target_dependencies(ExampleEdgeDetector_EdgeDetector
-  ${DEPENDENCIES}
+target_link_libraries(ExampleEdgeDetector_EdgeDetector
+  rclcpp::rclcpp
+  rclcpp_components::component
+  cv_bridge::cv_bridge
+  image_geometry::image_geometry
+  image_transport::image_transport
+  mrs_lib::mrs_lib
+  ${std_msgs_TARGETS}
+  tf2_geometry_msgs::tf2_geometry_msgs
+  tf2_ros::tf2_ros
 )
 
 target_compile_definitions(ExampleEdgeDetector_EdgeDetector PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
