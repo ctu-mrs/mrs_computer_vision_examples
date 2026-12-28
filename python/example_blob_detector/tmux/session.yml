@@ -55,7 +55,7 @@ windows:
   - takeoff:
       layout: tiled
       panes:
-        - waitForCore; sleep 5; ./takeoff.sh
+        - waitForCore && waitForAutomaticStart && armAndOffboard
   - rviz:
       layout: tiled
       panes:
